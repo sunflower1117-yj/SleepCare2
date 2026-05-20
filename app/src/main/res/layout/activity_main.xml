@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mainLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#EAF4FF"
+    tools:context=".MainActivity">
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SleepCare"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="#1E3A5F" />
+
+    <TextView
+        android:id="@+id/subText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="당신의 수면 상태를 확인해볼까요?"
+        android:textSize="20sp"
+        android:textColor="#333333"
+        android:layout_marginTop="24dp" />
+
+    <TextView
+        android:id="@+id/touchText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="화면을 터치하면 시작합니다"
+        android:textSize="16sp"
+        android:textColor="#666666"
+        android:layout_marginTop="40dp" />
+
+</LinearLayout>

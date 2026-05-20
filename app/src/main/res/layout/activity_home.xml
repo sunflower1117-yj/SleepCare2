@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/homeLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#EAF4FF">
+
+    <TextView
+        android:id="@+id/homeTitleText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SleepCare"
+        android:textSize="32sp"
+        android:textStyle="bold"
+        android:textColor="#1E3A5F" />
+
+    <TextView
+        android:id="@+id/resultTitleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="수면 환경 조사 결과"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="#222222"
+        android:gravity="center"
+        android:layout_marginTop="32dp" />
+
+    <TextView
+        android:id="@+id/resultText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="결과가 표시됩니다."
+        android:textSize="18sp"
+        android:textColor="#333333"
+        android:gravity="center"
+        android:lineSpacingExtra="6dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="32dp" />
+
+    <Button
+        android:id="@+id/reSurveyButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="수면 환경 다시 조사"
+        android:textSize="18sp"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/musicButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="수면 유도 음악"
+        android:textSize="18sp"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/hospitalButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="주변 병원 찾기"
+        android:textSize="18sp" />
+
+</LinearLayout>

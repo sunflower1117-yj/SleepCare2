@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/hospitalMapLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <fragment
+        android:id="@+id/map"
+        android:name="com.google.android.gms.maps.SupportMapFragment"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <LinearLayout
+        android:id="@+id/searchButtonLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:layout_marginBottom="48dp"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="#CCFFFFFF">
+
+        <Button
+            android:id="@+id/searchSleepClinicButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="주변 수면 클리닉 검색"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp" />
+
+        <Button
+            android:id="@+id/searchMentalHospitalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="주변 정신건강의학과 검색"
+            android:textSize="16sp" />
+
+    </LinearLayout>
+
+</FrameLayout>
