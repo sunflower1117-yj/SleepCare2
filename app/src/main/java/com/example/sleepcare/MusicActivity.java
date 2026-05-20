@@ -4,6 +4,7 @@ import android.media.MediaPlayer;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -11,6 +12,8 @@ public class MusicActivity extends AppCompatActivity {
 
     Button rainButton, waveButton, calmButton, stopButton, backHomeButton;
     MediaPlayer mediaPlayer;
+
+    boolean isPaused = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -47,44 +50,63 @@ public class MusicActivity extends AppCompatActivity {
         stopButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                stopMusic();
+                pauseOrResumeMusic();
             }
         });
 
         backHomeButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                stopMusic();
+                releaseMusic();
                 finish();
             }
         });
     }
 
     void playMusic(int musicId) {
-        stopMusic();
+        releaseMusic();
 
         mediaPlayer = MediaPlayer.create(this, musicId);
 
         if (mediaPlayer != null) {
             mediaPlayer.setLooping(true);
             mediaPlayer.start();
+
+            isPaused = false;
+            stopButton.setText("일시정지");
         }
     }
 
-    void stopMusic() {
-        if (mediaPlayer != null) {
-            if (mediaPlayer.isPlaying()) {
-                mediaPlayer.stop();
-            }
+    void pauseOrResumeMusic() {
+        if (mediaPlayer == null) {
+            Toast.makeText(this, "먼저 음악을 선택해주세요.", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
+        if (mediaPlayer.isPlaying()) {
+            mediaPlayer.pause();
+            isPaused = true;
+            stopButton.setText("다시 재생");
+        } else if (isPaused) {
+            mediaPlayer.start();
+            isPaused = false;
+            stopButton.setText("일시정지");
+        }
+    }
+
+    void releaseMusic() {
+        if (mediaPlayer != null) {
             mediaPlayer.release();
             mediaPlayer = null;
         }
+
+        isPaused = false;
+        stopButton.setText("일시정지");
     }
 
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        stopMusic();
+        releaseMusic();
     }
 }
